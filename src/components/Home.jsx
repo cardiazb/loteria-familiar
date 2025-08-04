@@ -16,9 +16,36 @@ function Home() {
     const [numeroSeleccionado, setNumeroSeleccionado] = useState(null);
     const [numerosSeleccionados, setNumerosSeleccionados] = useState([]);
 
+    const handleReset = () => {
+        setNumeros(array_inicial);
+        setNumeroSeleccionado(null);
+        setNumerosSeleccionados([]);
+    };
+
+    const handleAlertReset = () => {
+        if (window.confirm("¿Estás seguro de que quieres reiniciar el juego?")) {
+            handleReset();
+        }
+    };
+
+    const handleKeyDown = (event) => {
+        if (event.key === "Enter") {
+            if (numeros.length > 0) {
+                const numero = numeros[Math.floor(Math.random() * numeros.length)];
+                setNumeroSeleccionado(numero);
+                setNumeros(numeros.filter(n => n !== numero));
+                setNumerosSeleccionados([...numerosSeleccionados, numero]);
+            } else {
+                alert("No hay más números disponibles");
+            }
+        } else if (event.key === "Escape") {
+            handleAlertReset();
+        }
+    };
+
 return (
-    <div>
-            <div className="bg-gray-100 p-4 rounded shadow text-center">
+    <div className="container mx-auto p-4 bg-amber-500">
+            <div className="bg-gray-100 p-4 rounded shadow text-center" onKeyDown={handleKeyDown} tabIndex="0">
                     <h1 className="text-2xl font-bold mb-4">Loteria Familiar <span className="text-sm text-gray-600">- los Díaz-Peñaloza</span></h1>
                     <button 
                             className="bg-blue-500 text-white px-4 py-2 rounded shadow hover:bg-blue-600"
@@ -36,6 +63,12 @@ return (
                     >
                             Sacar Número
                     </button>
+                    <button 
+                            className="bg-red-500 text-white px-4 py-2 rounded shadow hover:bg-red-600 ml-4"
+                            onClick={handleAlertReset}
+                    >
+                            Reiniciar
+                    </button>
             </div>
             
         <div className="grid grid-cols-3 gap-4 mt-4 min-w-full">
@@ -45,8 +78,8 @@ return (
             </div>
             <div className="bg-white p-4 rounded shadow flex flex-col ">
                 <h2 className="text-lg font-bold mb-2">Número Seleccionado</h2>
-                <div className="flex items-center justify-center bg-red-500 rounded shadow w-full h-64">
-                    <span className="text-white text-[8rem] font-extrabold leading-none">
+                <div className="flex items-center justify-center bg-gray-200 text-red-700 rounded shadow w-full h-64">
+                    <span className="text-red-700 text-[8rem] font-extrabold leading-none">
                         {numeroSeleccionado}
                     </span>
                 </div>
